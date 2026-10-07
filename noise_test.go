@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/tetsuo/noise"
+	"git.onurgunduz.com/noise"
 )
 
 func TestBasicHandshakeXX(t *testing.T) {

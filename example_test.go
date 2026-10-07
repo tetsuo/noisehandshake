@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/tetsuo/noise"
+	"git.onurgunduz.com/noise"
 )
 
 // Example demonstrates a basic XX handshake pattern.

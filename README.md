@@ -10,6 +10,12 @@
 - **XK**: Initiator knows responder's static key, delayed authentication
 - **PSK variants**: NNpsk0, XXpsk0 for pre-shared key authentication
 
+## Install
+
+```sh
+go get git.onurgunduz.com/noise@latest
+```
+
 ## Usage
 
 ### Basic XX handshake
@@ -21,7 +27,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/tetsuo/noise"
+    "git.onurgunduz.com/noise"
 )
 
 func main() {

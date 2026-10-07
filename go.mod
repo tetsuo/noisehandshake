@@ -1,4 +1,4 @@
-module github.com/tetsuo/noise
+module git.onurgunduz.com/noise
 
 go 1.25.0
 

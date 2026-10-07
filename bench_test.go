@@ -3,7 +3,7 @@ package noise_test
 import (
 	"testing"
 
-	"github.com/tetsuo/noise"
+	"git.onurgunduz.com/noise"
 )
 
 // setupTransportPair completes an NN handshake and returns tx/rx cipher states.
