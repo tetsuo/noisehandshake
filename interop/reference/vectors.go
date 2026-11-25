@@ -95,7 +95,7 @@ func Vectors() ([]Vector, error) {
 					case "close":
 						kind = 1
 					case "data":
-						data = []byte(fmt.Sprintf("v1/%d/%d\x00", from, len(v.Events)))
+						data = fmt.Appendf(nil, "v1/%d/%d\x00", from, len(v.Events))
 						if profile == "muxer" {
 							header := uint64(42<<4 | 3)
 							if from == 1 {

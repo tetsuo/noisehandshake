@@ -433,26 +433,40 @@ func (c *Conn) Close() error {
 }
 
 // LocalAddr returns the underlying connection's local address.
-func (c *Conn) LocalAddr() net.Addr { return c.raw.LocalAddr() }
+func (c *Conn) LocalAddr() net.Addr {
+	return c.raw.LocalAddr()
+}
 
 // RemoteAddr returns the underlying connection's remote address.
-func (c *Conn) RemoteAddr() net.Addr { return c.raw.RemoteAddr() }
+func (c *Conn) RemoteAddr() net.Addr {
+	return c.raw.RemoteAddr()
+}
 
 // SetDeadline sets the underlying connection's read and write deadlines.
 // An I/O timeout permanently closes the connection.
-func (c *Conn) SetDeadline(t time.Time) error { return c.raw.SetDeadline(t) }
+func (c *Conn) SetDeadline(t time.Time) error {
+	return c.raw.SetDeadline(t)
+}
 
 // SetReadDeadline sets the underlying connection's read deadline.
 // A read timeout permanently closes the connection.
-func (c *Conn) SetReadDeadline(t time.Time) error { return c.raw.SetReadDeadline(t) }
+func (c *Conn) SetReadDeadline(t time.Time) error {
+	return c.raw.SetReadDeadline(t)
+}
 
 // SetWriteDeadline sets the underlying connection's write deadline.
 // A write timeout permanently closes the connection.
-func (c *Conn) SetWriteDeadline(t time.Time) error { return c.raw.SetWriteDeadline(t) }
+func (c *Conn) SetWriteDeadline(t time.Time) error {
+	return c.raw.SetWriteDeadline(t)
+}
 
 // RemoteStaticPublicKey returns a separate slice containing the verified peer key, or nil in PSK mode.
-func (c *Conn) RemoteStaticPublicKey() []byte { return bytes.Clone(c.peer) }
+func (c *Conn) RemoteStaticPublicKey() []byte {
+	return bytes.Clone(c.peer)
+}
 
 // HandshakeHash returns a separate slice containing the 64-byte Noise handshake hash for channel binding.
 // The hash excludes transport-key confirmations and application records.
-func (c *Conn) HandshakeHash() []byte { return bytes.Clone(c.hash) }
+func (c *Conn) HandshakeHash() []byte {
+	return bytes.Clone(c.hash)
+}

@@ -34,8 +34,14 @@ func Prologue(profile, application string) ([]byte, error) {
 func Static(role int) (flynn.DHKey, error) {
 	return flynn.DH25519.GenerateKeypair(bytes.NewReader(bytes.Repeat([]byte{byte(0x11 + role)}, 32)))
 }
-func PSK() []byte               { return bytes.Repeat([]byte{0x42}, 32) }
-func Ephemeral(role int) []byte { return bytes.Repeat([]byte{byte(0x31 + role)}, 32) }
+
+func PSK() []byte {
+	return bytes.Repeat([]byte{0x42}, 32)
+}
+
+func Ephemeral(role int) []byte {
+	return bytes.Repeat([]byte{byte(0x31 + role)}, 32)
+}
 
 func State(mode, profile, application string, initiator, deterministic bool) (*flynn.HandshakeState, error) {
 	prologue, err := Prologue(profile, application)
@@ -74,6 +80,7 @@ func Frame(body []byte) []byte {
 	binary.BigEndian.PutUint16(wire, uint16(len(body)))
 	return append(wire, body...)
 }
+
 func WriteAll(w io.Writer, data []byte) error {
 	for len(data) > 0 {
 		n, err := w.Write(data)
@@ -90,6 +97,7 @@ func WriteAll(w io.Writer, data []byte) error {
 	}
 	return nil
 }
+
 func ReadFrame(r io.Reader, min, max int) ([]byte, error) {
 	var header [2]byte
 	if _, err := io.ReadFull(r, header[:]); err != nil {
@@ -104,12 +112,14 @@ func ReadFrame(r io.Reader, min, max int) ([]byte, error) {
 	_, err := io.ReadFull(r, wire[2:])
 	return wire, err
 }
+
 func Seal(cs *flynn.CipherState, kind byte, data []byte) ([]byte, error) {
 	plain := append([]byte{kind}, data...)
 	wire := make([]byte, 2)
 	binary.BigEndian.PutUint16(wire, uint16(len(plain)+16))
 	return cs.Encrypt(wire, wire[:2], plain)
 }
+
 func Open(cs *flynn.CipherState, wire []byte) ([]byte, error) {
 	return cs.Decrypt(nil, wire[:2], wire[2:])
 }
@@ -205,7 +215,11 @@ func (s *Stream) send(kind byte, data []byte) error {
 	}
 	return WriteAll(s.rw, wire)
 }
-func (s *Stream) CloseWrite() error { return s.send(1, nil) }
+
+func (s *Stream) CloseWrite() error {
+	return s.send(1, nil)
+}
+
 func (s *Stream) Write(p []byte) (int, error) {
 	total := 0
 	for len(p) > 0 {
@@ -218,6 +232,7 @@ func (s *Stream) Write(p []byte) (int, error) {
 	}
 	return total, nil
 }
+
 func (s *Stream) Read(p []byte) (int, error) {
 	if len(p) == 0 {
 		return 0, nil

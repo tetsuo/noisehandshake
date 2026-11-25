@@ -14,7 +14,9 @@ type writeFuncConn struct {
 	write func([]byte) (int, error)
 }
 
-func (c *writeFuncConn) Write(p []byte) (int, error) { return c.write(p) }
+func (c *writeFuncConn) Write(p []byte) (int, error) {
+	return c.write(p)
+}
 
 func TestBrokenWritersAndPartialRecordFailure(t *testing.T) {
 	for _, count := range []int{0, -1, maxRecordSize + 100} {

@@ -87,4 +87,6 @@ func TestFrameBounds(t *testing.T) {
 
 type errorReader struct{}
 
-func (errorReader) Read([]byte) (int, error) { return 0, io.ErrUnexpectedEOF }
+func (errorReader) Read([]byte) (int, error) {
+	return 0, io.ErrUnexpectedEOF
+}

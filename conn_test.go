@@ -190,7 +190,21 @@ func TestConnAuthenticationFailures(t *testing.T) {
 }
 
 func TestConnInvalidConfiguration(t *testing.T) {
-	for _, cfg := range []*ConnConfig{nil, {}, {PSK: []byte{}}, {PeerStatic: make([]byte, 32)}, {PSK: make([]byte, 32), VerifyPeer: func([]byte) error { return nil }}, {PSK: make([]byte, 32), HandshakeTimeout: -1}} {
+	for _, cfg := range []*ConnConfig{
+		nil, {},
+		{
+			PSK: []byte{},
+		},
+		{
+			PeerStatic: make([]byte, 32),
+		},
+		{
+			PSK: make([]byte, 32), VerifyPeer: func([]byte) error { return nil },
+		},
+		{
+			PSK: make([]byte, 32), HandshakeTimeout: -1,
+		},
+	} {
 		a, b := net.Pipe()
 		if c, err := Client(context.Background(), a, cfg); c != nil || err == nil {
 			t.Fatal("invalid configuration accepted")
@@ -289,9 +303,7 @@ func TestConnConcurrentWritesAndClose(t *testing.T) {
 	var wg sync.WaitGroup
 	errs := make(chan error, writers)
 	for i := range writers {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			for j := range messages {
 				p := bytes.Repeat([]byte{byte(i), byte(j)}, 32)
 				if _, err := a.Write(p); err != nil {
@@ -299,7 +311,7 @@ func TestConnConcurrentWritesAndClose(t *testing.T) {
 					return
 				}
 			}
-		}()
+		})
 	}
 	seen := make(map[[2]byte]bool)
 	for range writers * messages {

@@ -117,7 +117,10 @@ type fragmentedConn struct {
 	fragment int
 }
 
-func (c fragmentedConn) Read(p []byte) (int, error) { return c.Conn.Read(p[:min(len(p), c.fragment)]) }
+func (c fragmentedConn) Read(p []byte) (int, error) {
+	return c.Conn.Read(p[:min(len(p), c.fragment)])
+}
+
 func (c fragmentedConn) Write(p []byte) (int, error) {
 	return c.Conn.Write(p[:min(len(p), c.fragment)])
 }

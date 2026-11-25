@@ -73,7 +73,8 @@ func RequireEOF(r io.Reader) error {
 // ServeScenario reads the fixed request and authenticated EOF, then sends the fixed response.
 // The fault selects malformed or truncated output. Request direction is independent of handshake role.
 func ServeScenario(s *Stream, profile, fault string) error {
-	if profile == "noise" {
+	switch profile {
+	case "noise":
 		want := Data(2*RecordLimit+3, 17)
 		got := make([]byte, len(want))
 		if _, err := io.ReadFull(s, got); err != nil {
@@ -85,7 +86,7 @@ func ServeScenario(s *Stream, profile, fault string) error {
 		if err := RequireEOF(s); err != nil {
 			return err
 		}
-	} else if profile == "muxer" {
+	case "muxer":
 		r := bufio.NewReader(s)
 		for _, want := range Messages(false) {
 			got, err := ReadMessage(r)
@@ -99,7 +100,7 @@ func ServeScenario(s *Stream, profile, fault string) error {
 		if err := RequireEOF(r); err != nil {
 			return err
 		}
-	} else {
+	default:
 		return errors.New("unsupported profile")
 	}
 	switch fault {
