@@ -6,7 +6,6 @@ import (
 	"git.onurgunduz.com/noise"
 )
 
-// setupTransportPair completes an NN handshake and returns tx/rx cipher states.
 func setupTransportPair(b *testing.B) (tx, rx *noise.CipherState) {
 	b.Helper()
 
@@ -59,33 +58,24 @@ func BenchmarkEncrypt64(b *testing.B) {
 	}
 }
 
-func BenchmarkDecrypt64(b *testing.B) {
-	benchDecrypt(b, 64)
+func BenchmarkEncryptDecrypt64(b *testing.B) {
+	benchEncryptDecrypt(b, 64)
 }
 
-func benchDecrypt(b *testing.B, size int) {
+func benchEncryptDecrypt(b *testing.B, size int) {
 	b.Helper()
 	tx, rx := setupTransportPair(b)
 	plaintext := make([]byte, size)
-
-	// Pre-encrypt exactly b.N messages to avoid measuring encryption time
-	ciphertexts := make([][]byte, b.N)
-	for i := range b.N {
-		ct, err := tx.Encrypt(nil, plaintext, nil)
-		if err != nil {
-			b.Fatal(err)
-		}
-		ciphertexts[i] = ct
-	}
-
+	ciphertext := make([]byte, 0, size+noise.MacBytes)
 	buf := make([]byte, 0, size)
 	b.SetBytes(int64(size))
 	b.ReportAllocs()
-	b.ResetTimer()
-
-	for i := 0; i < b.N; i++ {
-		_, err := rx.Decrypt(buf[:0], ciphertexts[i], nil)
+	for b.Loop() {
+		ct, err := tx.Encrypt(ciphertext[:0], plaintext, nil)
 		if err != nil {
+			b.Fatal(err)
+		}
+		if _, err := rx.Decrypt(buf[:0], ct, nil); err != nil {
 			b.Fatal(err)
 		}
 	}
@@ -106,6 +96,6 @@ func BenchmarkEncrypt1024(b *testing.B) {
 	}
 }
 
-func BenchmarkDecrypt1024(b *testing.B) {
-	benchDecrypt(b, 1024)
+func BenchmarkEncryptDecrypt1024(b *testing.B) {
+	benchEncryptDecrypt(b, 1024)
 }
