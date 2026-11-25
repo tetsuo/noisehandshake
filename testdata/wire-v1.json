@@ -1,0 +1,294 @@
+[
+  {
+    "mode": "XX",
+    "profile": "noise",
+    "application": "full-wire-interop/v1",
+    "static": [
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "1212121212121212121212121212121212121212121212121212121212121212"
+    ],
+    "ephemeral": [
+      "3131313131313131313131313131313131313131313131313131313131313131",
+      "3232323232323232323232323232323232323232323232323232323232323232"
+    ],
+    "hash": "d384d7989f05d4112590f9418c93ae0ce95f594c1b59b49192aeeea36977887c989f16c2842e8ed0ec90f2334aed4ed8da245bb514abd6a7212dec670030dea6",
+    "events": [
+      {
+        "from": 0,
+        "phase": "handshake",
+        "wire": "002004f5f29162c31a8defa18e6e742224ee806fc1718a278be859ba5620402b8f3a"
+      },
+      {
+        "from": 1,
+        "phase": "handshake",
+        "wire": "006059d9225473451efffe6b36dbcaefdbf7b1895de62084509a7f5b58bf01d064186b1fc88e373c0af4d9db8f2e1a80ac6c4762339e2f2981a4f96269ef187d9218b80c0865d1f847bc773597a6d22102ed09eeec623c88c9b43d70941bec965bd3"
+      },
+      {
+        "from": 0,
+        "phase": "handshake",
+        "wire": "004051551f29f8e8b8b4483d7008c05897493be7691a1bbcfcebe3e2ef23966fdb727b49c664ee5bef51b81fdb14b7a393ad75c108e35ad729f48c62fe0566b4b371"
+      },
+      {
+        "from": 0,
+        "phase": "confirm",
+        "wire": "0011ab4f7c858d435f5d46847181c61d174705"
+      },
+      {
+        "from": 1,
+        "phase": "confirm",
+        "wire": "0011d86a46f0bf8a906acac6bff12cbf63041a"
+      },
+      {
+        "from": 0,
+        "phase": "data",
+        "data": "76312f302f3500",
+        "wire": "001899cbcd8423af02595555d3a87ca6163ed0e576f94b803685"
+      },
+      {
+        "from": 1,
+        "phase": "data",
+        "data": "76312f312f3600",
+        "wire": "00180b10028eaffcd6b7887de8307f7e86d2bb1e387f6bdab0d2"
+      },
+      {
+        "from": 0,
+        "phase": "data",
+        "data": "76312f302f3700",
+        "wire": "0018fa1c38d0b3a5cfcaf44ceea5260e1cfcefd649c2513ca750"
+      },
+      {
+        "from": 1,
+        "phase": "data",
+        "data": "76312f312f3800",
+        "wire": "001885d1d32181179a9128c96069dc5da9ea3933d9d61213e78c"
+      },
+      {
+        "from": 0,
+        "phase": "close",
+        "wire": "0011eee4bb156b78f5c7b3a60bf695380bf00b"
+      },
+      {
+        "from": 1,
+        "phase": "close",
+        "wire": "0011b192dcc8766953c8e9cd59d3636609c228"
+      }
+    ]
+  },
+  {
+    "mode": "XX",
+    "profile": "muxer",
+    "application": "full-wire-interop/v1",
+    "static": [
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "1212121212121212121212121212121212121212121212121212121212121212"
+    ],
+    "ephemeral": [
+      "3131313131313131313131313131313131313131313131313131313131313131",
+      "3232323232323232323232323232323232323232323232323232323232323232"
+    ],
+    "hash": "6b5cbb8b8e4949dddceee58a5664404b2b59b733003aa5c3275ac9984293d5c40079b281674e13708e2c0133853451836fb2bc7e5126b2d2f3896e1f4ec2b6d9",
+    "events": [
+      {
+        "from": 0,
+        "phase": "handshake",
+        "wire": "002004f5f29162c31a8defa18e6e742224ee806fc1718a278be859ba5620402b8f3a"
+      },
+      {
+        "from": 1,
+        "phase": "handshake",
+        "wire": "006059d9225473451efffe6b36dbcaefdbf7b1895de62084509a7f5b58bf01d064186b1fc88e373c0af4d9db8f2e1a80ac6c4762339e2f2981a4f96269ef187d921895024791639999d6726182829c3ae85e413d67080610a17a93d822fe7e500081"
+      },
+      {
+        "from": 0,
+        "phase": "handshake",
+        "wire": "004051551f29f8e8b8b4483d7008c05897493be7691a1bbcfcebe3e2ef23966fdb72b32d520ee8b61da7e8df593792abd55a66d49278941ae4ef00dd183a4948c7ab"
+      },
+      {
+        "from": 0,
+        "phase": "confirm",
+        "wire": "0011ab4f7c858d435f5d46847181c61d174705"
+      },
+      {
+        "from": 1,
+        "phase": "confirm",
+        "wire": "0011d86a46f0bf8a906acac6bff12cbf63041a"
+      },
+      {
+        "from": 0,
+        "phase": "data",
+        "data": "09a30576312f302f3500",
+        "wire": "001b99b45fae65b118697724118460642cbd2e8c08a8e60db7c9799057"
+      },
+      {
+        "from": 1,
+        "phase": "data",
+        "data": "11ffffffffffffffffff0176312f312f3600",
+        "wire": "00230b77cc5e612c1f4814ea8733d82c79c5c87125cbae71a0fbb012f183eebd826b8c7c16"
+      },
+      {
+        "from": 0,
+        "phase": "data",
+        "data": "09a30576312f302f3700",
+        "wire": "001bfa63aafaf5bbd7fa7d2ae35667e90cf1390cc32944c279da1e8d97"
+      },
+      {
+        "from": 1,
+        "phase": "data",
+        "data": "11ffffffffffffffffff0176312f312f3800",
+        "wire": "002385b61df14fc75d6eaecdba0bd58880169c60279f7418ba0e6ac2e71dc980a3288b57e8"
+      },
+      {
+        "from": 0,
+        "phase": "close",
+        "wire": "0011eee4bb156b78f5c7b3a60bf695380bf00b"
+      },
+      {
+        "from": 1,
+        "phase": "close",
+        "wire": "0011b192dcc8766953c8e9cd59d3636609c228"
+      }
+    ]
+  },
+  {
+    "mode": "NNpsk0",
+    "profile": "noise",
+    "application": "full-wire-interop/v1",
+    "static": [
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "1212121212121212121212121212121212121212121212121212121212121212"
+    ],
+    "ephemeral": [
+      "3131313131313131313131313131313131313131313131313131313131313131",
+      "3232323232323232323232323232323232323232323232323232323232323232"
+    ],
+    "psk": "4242424242424242424242424242424242424242424242424242424242424242",
+    "hash": "870eb8c5c74829c8ca2db6a0a9ac420e7d5a0fa3a974a903f9a6549b6d904d8a7862662c15834049490fa28174139222a6d85bad9fea7c80b671b893693dd26c",
+    "events": [
+      {
+        "from": 0,
+        "phase": "handshake",
+        "wire": "003004f5f29162c31a8defa18e6e742224ee806fc1718a278be859ba5620402b8f3aa3543302d014117566d2374211ce53d5"
+      },
+      {
+        "from": 1,
+        "phase": "handshake",
+        "wire": "003059d9225473451efffe6b36dbcaefdbf7b1895de62084509a7f5b58bf01d064188eb6ca6a9822661884939f9ccaaf7d2f"
+      },
+      {
+        "from": 0,
+        "phase": "confirm",
+        "wire": "001170cf870856e47c7faab38112a7a2c5b909"
+      },
+      {
+        "from": 1,
+        "phase": "confirm",
+        "wire": "001106c05f184d834e37ee6a5ffc9f28603136"
+      },
+      {
+        "from": 0,
+        "phase": "data",
+        "data": "76312f302f3400",
+        "wire": "0018ff1f2a767abdadaa87d6a24f4409a0ff3e3f0e3abaf5768a"
+      },
+      {
+        "from": 1,
+        "phase": "data",
+        "data": "76312f312f3500",
+        "wire": "0018292726b675fcc266a5049994a05c6297fc4ea110a0776d04"
+      },
+      {
+        "from": 0,
+        "phase": "data",
+        "data": "76312f302f3600",
+        "wire": "0018fdebbb9112a74f0e89d8fde9fd8254581a1eb21372b59f4c"
+      },
+      {
+        "from": 1,
+        "phase": "data",
+        "data": "76312f312f3700",
+        "wire": "0018b362bdcd8804b5fc97ba5ce192468feffdd97287944050c0"
+      },
+      {
+        "from": 0,
+        "phase": "close",
+        "wire": "0011abd290349a0a91891ec7d0de62fb706de6"
+      },
+      {
+        "from": 1,
+        "phase": "close",
+        "wire": "0011eab242962b6cd8cd5240d86185fa9db142"
+      }
+    ]
+  },
+  {
+    "mode": "NNpsk0",
+    "profile": "muxer",
+    "application": "full-wire-interop/v1",
+    "static": [
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "1212121212121212121212121212121212121212121212121212121212121212"
+    ],
+    "ephemeral": [
+      "3131313131313131313131313131313131313131313131313131313131313131",
+      "3232323232323232323232323232323232323232323232323232323232323232"
+    ],
+    "psk": "4242424242424242424242424242424242424242424242424242424242424242",
+    "hash": "d9e6dc8849edb8ebf9a11ebfe48594185d68dfba5c372115b7edb594181b934167d070334aff797cb6009dee996664ab9ff9bb8ade904b2a87da0a0ac9290ca9",
+    "events": [
+      {
+        "from": 0,
+        "phase": "handshake",
+        "wire": "003004f5f29162c31a8defa18e6e742224ee806fc1718a278be859ba5620402b8f3ac3350cb4f1521ff836cee8960048b960"
+      },
+      {
+        "from": 1,
+        "phase": "handshake",
+        "wire": "003059d9225473451efffe6b36dbcaefdbf7b1895de62084509a7f5b58bf01d0641846eb003eb577ab9320eef4db2021f13e"
+      },
+      {
+        "from": 0,
+        "phase": "confirm",
+        "wire": "001170cf870856e47c7faab38112a7a2c5b909"
+      },
+      {
+        "from": 1,
+        "phase": "confirm",
+        "wire": "001106c05f184d834e37ee6a5ffc9f28603136"
+      },
+      {
+        "from": 0,
+        "phase": "data",
+        "data": "09a30576312f302f3400",
+        "wire": "001bff60b85c3ca3b69a2c76bc7483f8c39914d87bcc2a6c00d46f9db5"
+      },
+      {
+        "from": 1,
+        "phase": "data",
+        "data": "11ffffffffffffffffff0176312f312f3500",
+        "wire": "00232940e866bb2c08997bbc04aa8a31cf362f76d49c5583e23a34a6c7bb25563c9cf4da48"
+      },
+      {
+        "from": 0,
+        "phase": "data",
+        "data": "09a30576312f302f3600",
+        "wire": "001bfd9429bb54b9563ed3d4055971999364a0affb945009534c53463b"
+      },
+      {
+        "from": 1,
+        "phase": "data",
+        "data": "11ffffffffffffffffff0176312f312f3700",
+        "wire": "0023b305731d46d47d035cf2f3927b9192988b2cd85e6cf143b6298c4a65e2107eefe47471"
+      },
+      {
+        "from": 0,
+        "phase": "close",
+        "wire": "0011abd290349a0a91891ec7d0de62fb706de6"
+      },
+      {
+        "from": 1,
+        "phase": "close",
+        "wire": "0011eab242962b6cd8cd5240d86185fa9db142"
+      }
+    ]
+  }
+]
