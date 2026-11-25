@@ -1,0 +1,46 @@
+{
+  "vectors": [
+    {
+      "handshake_hash": "859d261eec41bac9c10bf26156c8d48c65e55fdb7f83f98d8904e93149a60b34f29d9e2e7e28ea35d6d5eb96547eef78da6dd6912c05e508bb872920c45137fb",
+      "init_ephemeral": "893e28b9dc6ca8d611ab664754b8ceb7bac5117349a4439a6b0569da977c464a",
+      "init_prologue": "4a6f686e2047616c74",
+      "init_psks": [
+        "54686973206973206d7920417573747269616e20706572737065637469766521"
+      ],
+      "init_static": "e61ef9919cde45dd5f82166404bd08e38bceb5dfdfded0a34c8df7ed542214d1",
+      "messages": [
+        {
+          "ciphertext": "ca35def5ae56cec33dc2036731ab14896bc4c75dbb07a61f879f8e3afa4c79444c2d738b93f6dfb57225911142f0031178fdd4cd8ef9ea87c09965931e0a5529",
+          "payload": "4c756477696720766f6e204d69736573"
+        },
+        {
+          "ciphertext": "95ebc60d2b1fa672c1f46a8aa265ef51bfe38e7ccb39ec5be34069f144808843e8616c14a793e76a91cc06f564a19c7240b08c696d09ddf959d34a7d62c339e91d24472cd4dd23035cb3859c80fd82bc0b70f5965867ca5b0c3b15d54d7bccd83819b412421edf5227793d7f0123c7",
+          "payload": "4d757272617920526f746862617264"
+        },
+        {
+          "ciphertext": "c158ca19348beec11db0df21bed7f683cddba0caafe37b462f7f0980e797d581c94c8a78274e5460f3b652d845a4eaa7c55dd90e4044e47c3861d45b52dda4834f7df501554577901a00c9",
+          "payload": "462e20412e20486179656b"
+        },
+        {
+          "ciphertext": "314b2a92233932ced0c045bda2330e70a97abdefc77dff11a98c6c",
+          "payload": "4361726c204d656e676572"
+        },
+        {
+          "ciphertext": "5fe002b9348d1db4abafd453e62209201d2b5d667171a3ed819ed1fdb9fd7d4b62",
+          "payload": "4a65616e2d426170746973746520536179"
+        },
+        {
+          "ciphertext": "f4400eb2c2c7d0dc8f4bd89354be94e38cf9fa6ecde78257b438efec3e2310c5e980ddc3ad",
+          "payload": "457567656e2042f6686d20766f6e2042617765726b"
+        }
+      ],
+      "protocol_name": "Noise_XXpsk0_25519_ChaChaPoly_BLAKE2b",
+      "resp_ephemeral": "bbdb4cdbd309f1a1f2e1456967fe288cadd6f712d65dc7b7793d5e63da6b375b",
+      "resp_prologue": "4a6f686e2047616c74",
+      "resp_psks": [
+        "54686973206973206d7920417573747269616e20706572737065637469766521"
+      ],
+      "resp_static": "4a3acbfdb163dec651dfa3194dece676d437029c62a408b4c5ea9114246e4893"
+    }
+  ]
+}
