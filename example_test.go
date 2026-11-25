@@ -1,173 +1,142 @@
 package noise_test
 
 import (
+	"bytes"
+	"context"
+	"crypto/rand"
 	"fmt"
+	"io"
 	"log"
+	"net"
+	"time"
 
 	"git.onurgunduz.com/noise"
 )
 
-// Example demonstrates a basic XX handshake pattern.
 func Example() {
-	// Create initiator and responder
-	initiator, err := noise.NewNoiseState(
-		noise.PatternXX,
-		true,
-		&noise.Config{},
-	)
+	// Provision the same random key to both endpoints through a trusted channel.
+	psk := make([]byte, noise.KeyBytes)
+	if _, err := rand.Read(psk); err != nil {
+		log.Fatal(err)
+	}
+	defer clear(psk)
+	config := &noise.ConnConfig{PSK: psk, Prologue: []byte("example/v1")}
+
+	rawClient, rawServer := net.Pipe()
+	defer rawClient.Close()
+	defer rawServer.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	done := make(chan error, 1)
+	go func() {
+		server, err := noise.Server(ctx, rawServer, config)
+		if err != nil {
+			done <- err
+			return
+		}
+		defer server.Close()
+		if err = server.SetWriteDeadline(time.Now().Add(5 * time.Second)); err == nil {
+			_, err = server.Write([]byte("hello"))
+		}
+		if err == nil {
+			err = server.CloseWrite()
+		}
+		done <- err
+	}()
+
+	client, err := noise.Client(ctx, rawClient, config)
 	if err != nil {
 		log.Fatal(err)
 	}
-
-	responder, err := noise.NewNoiseState(
-		noise.PatternXX,
-		false,
-		&noise.Config{},
-	)
+	defer client.Close()
+	if err := client.SetReadDeadline(time.Now().Add(5 * time.Second)); err != nil {
+		log.Fatal(err)
+	}
+	message, err := io.ReadAll(client)
 	if err != nil {
 		log.Fatal(err)
 	}
+	if err := <-done; err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(message))
 
-	// Initialize with prologue
-	prologue := []byte("MyProtocol v1.0")
-	initiator.Initialize(prologue, nil)
-	responder.Initialize(prologue, nil)
+	// Output: hello
+}
 
-	// Perform handshake
-	// Message 1: initiator -> responder
-	msg1, _ := initiator.Send([]byte("Hello"))
-	payload1, _ := responder.Recv(msg1)
-	fmt.Printf("Responder received: %s\n", payload1)
+func ExampleNewNoiseState() {
+	// Persistent identities and trusted peer keys must be provisioned before the handshake.
+	initiatorKey, err := noise.DefaultCurve.GenerateKeyPair(nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer clear(initiatorKey.SecretKey)
+	responderKey, err := noise.DefaultCurve.GenerateKeyPair(nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer clear(responderKey.SecretKey)
 
-	// Message 2: responder -> initiator
-	msg2, _ := responder.Send([]byte("World"))
-	payload2, _ := initiator.Recv(msg2)
-	fmt.Printf("Initiator received: %s\n", payload2)
+	initiator, err := noise.NewNoiseState(noise.PatternXX, true, &noise.Config{StaticKeypair: initiatorKey})
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer initiator.Destroy()
+	responder, err := noise.NewNoiseState(noise.PatternXX, false, &noise.Config{StaticKeypair: responderKey})
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer responder.Destroy()
 
-	// Message 3: initiator -> responder (finalizes)
-	msg3, _ := initiator.Send(nil)
-	responder.Recv(msg3)
-
-	// Handshake complete
-	if initiator.IsComplete() && responder.IsComplete() {
-		fmt.Println("Handshake complete!")
-
-		// Use transport keys for encrypted communication
-		plaintext := []byte("Secret")
-		ciphertext, _ := initiator.Tx().Encrypt(nil, plaintext, nil)
-		decrypted, _ := responder.Rx().Decrypt(nil, ciphertext, nil)
-		fmt.Printf("Transport message: %s\n", decrypted)
+	prologue := []byte("example/v1")
+	if err := initiator.Initialize(prologue, nil); err != nil {
+		log.Fatal(err)
+	}
+	if err := responder.Initialize(prologue, nil); err != nil {
+		log.Fatal(err)
 	}
 
-	// Output:
-	// Responder received: Hello
-	// Initiator received: World
-	// Handshake complete!
-	// Transport message: Secret
-}
+	message, err := initiator.Send(nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if _, err := responder.Recv(message); err != nil {
+		log.Fatal(err)
+	}
+	message, err = responder.Send(nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if _, err := initiator.Recv(message); err != nil {
+		log.Fatal(err)
+	}
+	// Authorize the responder before disclosing the initiator's static identity.
+	if !bytes.Equal(initiator.RemoteStaticPublicKey(), responderKey.PublicKey) {
+		log.Fatal("untrusted responder")
+	}
+	message, err = initiator.Send(nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if _, err := responder.Recv(message); err != nil {
+		log.Fatal(err)
+	}
+	if !bytes.Equal(responder.RemoteStaticPublicKey(), initiatorKey.PublicKey) {
+		log.Fatal("untrusted initiator")
+	}
+	if !initiator.IsComplete() || !responder.IsComplete() {
+		log.Fatal("incomplete handshake")
+	}
 
-// ExamplePSK demonstrates PSK handshake.
-func Example_psk() {
-	psk := []byte("my-32-byte-pre-shared-key-here!!")
+	ciphertext, err := initiator.Tx().Encrypt(nil, []byte("hello"), nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	plaintext, err := responder.Rx().Decrypt(nil, ciphertext, nil)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(plaintext))
 
-	initiator, _ := noise.NewNoiseState(
-		noise.PatternXXpsk0,
-		true,
-		&noise.Config{PSK: psk},
-	)
-
-	responder, _ := noise.NewNoiseState(
-		noise.PatternXXpsk0,
-		false,
-		&noise.Config{PSK: psk},
-	)
-
-	prologue := []byte("PSK Demo")
-	initiator.Initialize(prologue, nil)
-	responder.Initialize(prologue, nil)
-
-	// Complete handshake
-	msg1, _ := initiator.Send(nil)
-	responder.Recv(msg1)
-	msg2, _ := responder.Send(nil)
-	initiator.Recv(msg2)
-	msg3, _ := initiator.Send(nil)
-	responder.Recv(msg3)
-
-	fmt.Printf("PSK handshake complete: %v\n", initiator.IsComplete())
-
-	// Output:
-	// PSK handshake complete: true
-}
-
-// Example_ik demonstrates IK pattern with pre-known responder key.
-func Example_ik() {
-	// Responder has a known static key
-	responder, _ := noise.NewNoiseState(
-		noise.PatternIK,
-		false,
-		&noise.Config{},
-	)
-	responderPublicKey := responder.StaticPublicKey()
-
-	// Initiator knows responder's key in advance
-	initiator, _ := noise.NewNoiseState(
-		noise.PatternIK,
-		true,
-		&noise.Config{},
-	)
-
-	prologue := []byte("IK Demo")
-	initiator.Initialize(prologue, responderPublicKey)
-	responder.Initialize(prologue, nil)
-
-	// Complete 2-message handshake
-	msg1, _ := initiator.Send(nil)
-	responder.Recv(msg1)
-	msg2, _ := responder.Send(nil)
-	initiator.Recv(msg2)
-
-	fmt.Printf("IK handshake complete: %v\n", initiator.IsComplete())
-
-	// Output:
-	// IK handshake complete: true
-}
-
-// Example_customKeys demonstrates using custom static keypairs.
-func Example_customKeys() {
-	curve := noise.DefaultCurve
-
-	// Generate static keypairs
-	initiatorStatic, _ := curve.GenerateKeyPair(nil)
-	responderStatic, _ := curve.GenerateKeyPair(nil)
-
-	// Create states with custom keys
-	initiator, _ := noise.NewNoiseState(
-		noise.PatternXX,
-		true,
-		&noise.Config{StaticKeypair: initiatorStatic},
-	)
-
-	responder, _ := noise.NewNoiseState(
-		noise.PatternXX,
-		false,
-		&noise.Config{StaticKeypair: responderStatic},
-	)
-
-	prologue := []byte{}
-	initiator.Initialize(prologue, nil)
-	responder.Initialize(prologue, nil)
-
-	// Complete handshake
-	msg1, _ := initiator.Send(nil)
-	responder.Recv(msg1)
-	msg2, _ := responder.Send(nil)
-	initiator.Recv(msg2)
-	msg3, _ := initiator.Send(nil)
-	responder.Recv(msg3)
-
-	fmt.Printf("Custom keys handshake: %v\n", initiator.IsComplete())
-
-	// Output:
-	// Custom keys handshake: true
+	// Output: hello
 }
