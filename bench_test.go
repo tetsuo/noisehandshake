@@ -3,7 +3,7 @@ package noise_test
 import (
 	"testing"
 
-	"git.onurgunduz.com/noise"
+	"github.com/tetsuo/noise"
 )
 
 func setupTransportPair(b *testing.B) (tx, rx *noise.CipherState) {

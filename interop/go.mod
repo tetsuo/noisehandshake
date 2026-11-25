@@ -1,4 +1,4 @@
-module git.onurgunduz.com/noise/interop
+module github.com/tetsuo/noise/interop
 
 go 1.27.4
 

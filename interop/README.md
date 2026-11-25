@@ -1,6 +1,6 @@
 # Interoperability tests
 
-This separate test module uses `github.com/flynn/noise v1.1.0` and its own stream framing code. It does not import `git.onurgunduz.com/noise`. Versions and checksums are recorded in `go.mod` and `go.sum`.
+This separate test module uses `github.com/flynn/noise v1.1.0` and its own stream framing code. It does not import `github.com/tetsuo/noise`. Versions and checksums are recorded in `go.mod` and `go.sum`.
 
 The peer uses public test credentials and must not be deployed as a service. It connects only to loopback IP literals and has a bounded lifetime. Live handshakes generate random ephemeral keys; vector generation uses fixed ephemeral keys.
 

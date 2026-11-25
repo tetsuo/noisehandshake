@@ -3,7 +3,7 @@
 Go implementation of the [Noise Protocol Framework](https://noiseprotocol.org/noise.html) using X25519, ChaCha20-Poly1305, and BLAKE2b-512. The package provides an authenticated `net.Conn` and a message-oriented handshake API.
 
 ```sh
-go get git.onurgunduz.com/noise
+go get github.com/tetsuo/noise
 ```
 
 ## Authenticated connections

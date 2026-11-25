@@ -11,7 +11,7 @@ import (
 	"os"
 	"time"
 
-	"git.onurgunduz.com/noise/interop/reference"
+	"github.com/tetsuo/noise/interop/reference"
 )
 
 func main() {

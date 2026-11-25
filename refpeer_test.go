@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"git.onurgunduz.com/noise"
+	"github.com/tetsuo/noise"
 )
 
 const interopApplication = "full-wire-interop/v1"

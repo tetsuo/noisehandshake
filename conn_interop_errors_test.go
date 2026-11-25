@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"git.onurgunduz.com/noise"
+	"github.com/tetsuo/noise"
 )
 
 func TestReferenceHostileRecords(t *testing.T) {

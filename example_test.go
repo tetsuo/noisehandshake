@@ -10,7 +10,7 @@ import (
 	"net"
 	"time"
 
-	"git.onurgunduz.com/noise"
+	"github.com/tetsuo/noise"
 )
 
 func Example() {
